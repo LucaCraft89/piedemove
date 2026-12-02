@@ -51,3 +51,5 @@ graphify-out/
 
 # tool/build_foss.sh swaps the location plugin through this, then removes it
 pubspec_overrides.yaml
+packages/geolocator_foss/build/
+packages/geolocator_foss/.dart_tool/
