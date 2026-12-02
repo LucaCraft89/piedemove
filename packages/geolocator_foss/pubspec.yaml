@@ -1,0 +1,28 @@
+# Drop-in replacement for the `geolocator` plugin, Android only, built on
+# android.location.LocationManager. No Google Play Services, no Firebase.
+# The name is `geolocator` on purpose: the app keeps its imports and wires this
+# package in with a dependency_overrides entry (see README.md).
+name: geolocator
+description: "FOSS stand-in for geolocator: LocationManager only, no Play Services. Implements the subset PiedeMove uses."
+version: 14.0.3
+publish_to: 'none'
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.3.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.piedemove.geolocator_foss
+        pluginClass: GeolocatorFossPlugin

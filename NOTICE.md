@@ -22,3 +22,10 @@ carries the same OSM-derived walking graph under ODbL.
 
 Reuse of these files, or of the app, for a commercial purpose needs GTT's
 written authorisation.
+
+## Store builds
+
+The IzzyOnDroid build replaces `geolocator` with the in-repo
+`packages/geolocator_foss` (same MIT licence as the app, no Google libraries;
+being written, not yet verified). The Google Play and IzzyOnDroid builds omit
+the GitHub self-update check. The data licences above apply to every build.

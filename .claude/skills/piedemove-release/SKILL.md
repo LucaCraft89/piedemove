@@ -41,3 +41,37 @@ GTT's own page (gtt.to.it/gtt_gtfs_license.html) is **non-commercial only** with
 ("Data source: GTT S.p.A. – Gruppo Torinese Trasporti" + link), stricter than the CC-BY on
 dati.gov.it/aperTO. So: no ads, no monetisation, ever. Regione Piemonte: CC BY 4.0. OSM-derived
 assets: ODbL. Details in `NOTICE.md`.
+
+## Store builds (drafted 2026-12-02; paperwork in `docs/store/`)
+
+Three builds of one source, one `applicationId` (`com.piedemove.piedemove`), one signing key:
+
+| Build | Where | Location plugin | Updater (`PM_UPDATER`) | Asset |
+|---|---|---|---|---|
+| Normal APK | GitHub releases (sideload) | `geolocator` | **on** (default) | `piedemove-<v>.apk` (+ arm64/armv7) |
+| `-foss` APK | IzzyOnDroid (pulls from the GitHub release) | `packages/geolocator_foss` via `pubspec_overrides`, plain `LocationManager`, **no gms** | off | `piedemove-<v>-foss.apk` |
+| AAB | Google Play | `geolocator` (gms accepted) | off | `play.aab`, workflow artifact `play-aab` |
+
+- **The `-foss` build and `packages/geolocator_foss` are being written separately.** Before claiming
+  "no gms" anywhere, check the APK: `./gradlew :app:dependencies --configuration
+  releaseRuntimeClasspath | grep -i gms` and `apkanalyzer dex packages <apk> | grep -i gms`.
+  Also needs `maplibre_gl.playServicesLocation=false` in `android/gradle.properties` (maplibre has its
+  own gms path; unverified default).
+- **Switches.** `--dart-define=PM_UPDATER=false` drops the GitHub self-update check and its UI (Play
+  forbids self-updating outside Play; Izzy updates the app itself). `PM_ALLOW_DEBUG_SIGNING=true`
+  (env) or `-PpmAllowDebugSigning=true` lets a *release* build sign with the debug key; without it a
+  release build with no keystore **fails**. Never use it for anything published.
+- **Signing.** All three use the same release key (`PM_KEYSTORE_*` secrets / `key.properties`,
+  fingerprint in `android/release-cert-sha256.txt`). Same key means users can update across the GitHub
+  and Izzy installs. For Play, upload this key as the *app signing key* at app creation, otherwise the
+  Play install has Google's signature and can't be updated from the other sources. Decide before the
+  first upload. A `[debug-signed]` AAB is rejected by Play.
+- **What leaves the device** (feeds, OpenFreeMap tiles, Photon search text + a reference point,
+  GitHub release manifests): see `docs/store/privacy-policy.md`. The app does **not** call Overpass
+  (only CI/tools do). Photon's reference point is sent at full precision; Data safety answers assume
+  that.
+- **Paperwork:** `docs/store/privacy-policy.md` (EN+IT, needs `<CONTACT_EMAIL>`),
+  `play-data-safety.md` (Data safety + foreground-service-location declaration + demo script),
+  `play-listing-checklist.md` (Console steps, key choice, 12-tester/14-day closed test for new
+  personal accounts, GTT courtesy email), `izzyondroid-request.md`.
+- **GTT licence still rules:** free, no ads, no purchases, exact attribution, on every store.

@@ -7,7 +7,7 @@ Contact / Contatto: `<CONTACT_EMAIL>`
 > - Fill `<CONTACT_EMAIL>` and, if you want, a developer name.
 > - Host it at a stable public URL and paste that URL in Play Console (App content → Privacy policy).
 >   Easiest: GitHub Pages for this repo (Settings → Pages → `main` / `/docs`, then the URL is
->   `https://lucacraft89.github.io/piedemove/store/privacy-policy`), or the raw file
+>   `https://lucacraft89.github.io/piedemove/store/privacy-policy` or `.html` – open it and copy what actually loads), or the raw file
 >   `https://github.com/LucaCraft89/piedemove/blob/main/docs/store/privacy-policy.md`.
 >   Play wants a URL that is a normal web page, not a PDF download; the GitHub "blob" page works,
 >   Pages is cleaner. Keep the URL stable: Play checks it again at each review.
@@ -50,8 +50,7 @@ of the request, and the request itself. The developer receives none of it.
 | Regione Piemonte open-data portal (`api.smartdatanet.it`) | Request for the regional bus timetable file. | Regional bus timetables |
 | OpenFreeMap (`tiles.openfreemap.org`) | Map tile, style and font requests for the part of the map you look at. | Base map |
 | Photon by Komoot (`photon.komoot.io`) | The **text you type** in search, a Piemonte bounding box, and, when the app knows one, a **reference point** (your position or the map position) used to rank nearby results. | Place search |
-| Overpass API mirrors (`overpass-api.de`, `overpass.kumi.systems`, `overpass.private.coffee`) | Map-data queries for a rectangle of the GTT service area. | Street and track geometry for line drawing and walking paths |
-| GitHub (`github.com`) | Requests for two small data manifests and files published on the project's releases. | Updated line and walking-path data |
+| GitHub (`github.com`) | Requests for two small data manifests and the files they list, published on the project's releases. | Updated line and walking-path data (built by the project from OpenStreetMap; the app does not query OpenStreetMap servers itself) |
 
 If you install the GitHub (sideload) build of the app, it also asks `api.github.com` once a day
 whether a newer version exists. The Google Play and F-Droid-style builds do not make this request.
@@ -122,8 +121,7 @@ l'orario e la richiesta. Lo sviluppatore non riceve nulla.
 | Portale open data Regione Piemonte (`api.smartdatanet.it`) | Richiesta del file orari dei bus extraurbani. | Bus extraurbani |
 | OpenFreeMap (`tiles.openfreemap.org`) | Richieste di tessere, stile e font per la zona di mappa che guardi. | Mappa di base |
 | Photon di Komoot (`photon.komoot.io`) | Il **testo che scrivi** nella ricerca, un riquadro che copre il Piemonte e, quando l'app ne conosce uno, un **punto di riferimento** (la tua posizione o quella della mappa) per ordinare i risultati vicini. | Ricerca di luoghi |
-| Mirror Overpass (`overpass-api.de`, `overpass.kumi.systems`, `overpass.private.coffee`) | Richieste di dati cartografici per un rettangolo dell'area di servizio GTT. | Geometria di strade e binari per disegnare le linee e i percorsi a piedi |
-| GitHub (`github.com`) | Richieste di due piccoli manifest e dei relativi file pubblicati nelle release del progetto. | Dati aggiornati di linee e percorsi pedonali |
+| GitHub (`github.com`) | Richieste di due piccoli manifest e dei file che elencano, pubblicati nelle release del progetto. | Dati aggiornati di linee e percorsi pedonali (costruiti dal progetto da OpenStreetMap; l'app non interroga direttamente i server OpenStreetMap) |
 
 Se installi la versione GitHub (APK fuori da uno store), l'app chiede anche una volta al giorno a
 `api.github.com` se esiste una versione più recente. Le versioni distribuite da Google Play e

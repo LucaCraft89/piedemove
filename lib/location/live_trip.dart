@@ -2,8 +2,9 @@
 /// vehicle's: the vehicle's GTFS-RT position is only a fallback when the fix is
 /// poor, and stays a separate concept everywhere else.
 ///
-/// Foreground only: the position stream runs while the app is resumed and is
-/// cancelled on pause, then re-synced on resume. No background service.
+/// While a trip is live the position stream runs inside a location foreground
+/// service (ongoing notification), so fixes keep coming with the screen off;
+/// on resume the stream is re-synced.
 ///
 /// The geometry build and [advanceLive] are pure so the whole progress rule is
 /// unit-testable without a phone: the controller below only wires sensors,

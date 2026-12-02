@@ -135,7 +135,14 @@ flutter build apk --release
 ```
 
 Release signing reads `android/key.properties` or the `PM_KEYSTORE*`
-environment variables and falls back to the debug key with a warning.
+environment variables. A release build with no keystore **fails**; set
+`PM_ALLOW_DEBUG_SIGNING=true` to sign with the debug key on purpose (never for
+anything published).
+
+Store builds (Google Play bundle, IzzyOnDroid APK) differ from the GitHub APK
+in the self-update check (`--dart-define=PM_UPDATER=false`) and, for
+IzzyOnDroid, in using a Google-free location plugin (`packages/geolocator_foss`,
+in progress). Store paperwork lives in [`docs/store/`](docs/store/).
 
 ## Honest about the data
 
