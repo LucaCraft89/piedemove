@@ -8,9 +8,12 @@ plugins {
 
 // Release signing: android/key.properties (storeFile, storePassword, keyAlias,
 // keyPassword) or the PM_KEYSTORE_PATH / PM_KEYSTORE_PASSWORD / PM_KEY_ALIAS /
-// PM_KEY_PASSWORD environment variables (CI secrets). Neither present: the
-// release build falls back to the debug key, with a warning - fine for local
-// testing, never for an APK that is published (updates would not install).
+// PM_KEY_PASSWORD environment variables (CI secrets). Neither present: a
+// release build (assemble/bundle/package ...Release) FAILS, because a debug-
+// signed APK/AAB can never be replaced by key-signed updates. Explicit opt-out
+// for smoke builds and testers' betas: PM_ALLOW_DEBUG_SIGNING=true (env) or
+// -PpmAllowDebugSigning=true, which signs with the debug key and warns.
+// Debug and profile builds (`flutter run`) are unaffected.
 val keystoreProperties = Properties().apply {
     val f = rootProject.file("key.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -20,6 +23,24 @@ fun signingValue(key: String, env: String): String? =
     keystoreProperties.getProperty(key) ?: System.getenv(env)
 
 val releaseStoreFile: String? = signingValue("storeFile", "PM_KEYSTORE_PATH")
+val allowDebugSigning: Boolean =
+    System.getenv("PM_ALLOW_DEBUG_SIGNING") == "true" ||
+        project.findProperty("pmAllowDebugSigning") == "true"
+
+// Checked once the task graph is known, so only release builds can trip it.
+gradle.taskGraph.whenReady {
+    val releaseBuild = allTasks.any {
+        Regex("^(assemble|bundle|package)\\w*Release$").matches(it.name)
+    }
+    if (releaseBuild && releaseStoreFile == null && !allowDebugSigning) {
+        throw GradleException(
+            "piedemove: no release keystore configured. Set android/key.properties or " +
+                "PM_KEYSTORE_PATH/PM_KEYSTORE_PASSWORD/PM_KEY_ALIAS/PM_KEY_PASSWORD, " +
+                "or set PM_ALLOW_DEBUG_SIGNING=true to sign with the debug key on purpose " +
+                "(never for anything published)."
+        )
+    }
+}
 
 android {
     namespace = "com.piedemove.piedemove"

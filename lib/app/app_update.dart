@@ -20,6 +20,10 @@ import 'package:piedemove/places/photon.dart' show userAgent;
 
 const releasesUrl =
     'https://api.github.com/repos/LucaCraft89/piedemove/releases?per_page=10';
+/// Build-time switch: `--dart-define=PM_UPDATER=false` removes the GitHub
+/// update check entirely (no request, no chip, no settings row). Store builds
+/// (Play, IzzyOnDroid) update through their store, so they turn it off.
+const updaterEnabled = bool.fromEnvironment('PM_UPDATER', defaultValue: true);
 const updateCheckInterval = Duration(days: 1);
 const _checkedKey = 'pm.update.checkedAt';
 const _cachedKey = 'pm.update.latest';
@@ -132,7 +136,9 @@ Future<AppRelease?> checkForUpdate({
   http.Client? client,
   String? current,
   DateTime Function() now = DateTime.now,
+  bool enabled = updaterEnabled,
 }) async {
+  if (!enabled) return null;
   final installed = current ?? await installedVersion();
   if (installed == null) return null;
   SharedPreferences? prefs;

@@ -171,6 +171,8 @@ jobs:
       # ("package invalid") fails here instead of on a phone. Debug-key signed
       # here; the release job re-checks the real key.
       - name: Build the release APK (install check)
+        env:
+          PM_ALLOW_DEBUG_SIGNING: 'true' # release builds fail without a keystore otherwise
         run: flutter build apk --release
       - uses: actions/download-artifact@v4
         with:
@@ -272,6 +274,7 @@ jobs:
             echo "PM_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
           elif printf '%s' "$HEAD_MESSAGE" | grep -qF '[debug-signed]'; then
             echo "::warning::no release keystore: signing with the debug key, as the commit asked"
+            echo "PM_ALLOW_DEBUG_SIGNING=true" >> "$GITHUB_ENV"
           else
             echo "::error::no release keystore secret (PM_KEYSTORE_BASE64 ...); add it, or say [debug-signed] in the release commit"
             exit 1
@@ -312,6 +315,15 @@ jobs:
           flutter build apk --release --target-platform android-arm64
           cp build/app/outputs/flutter-apk/app-release.apk build/out/arm64.apk
           ls -l build/out
+      # Play Store bundle. Same PM_* key as the APKs. Play needs the upload key
+      # registered in Play Console (Play App Signing: either upload this key as
+      # the app signing key at app creation, or enrol it as the upload key);
+      # a [debug-signed] AAB is rejected by Play, so this is only for real
+      # releases. PM_UPDATER=false: no GitHub self-update check in store builds.
+      - name: Build the Play bundle (AAB)
+        run: |
+          flutter build appbundle --release --dart-define=PM_UPDATER=false
+          cp build/app/outputs/bundle/release/app-release.aab build/out/play.aab
       # Signed with the release key when there is one: prove it on the APKs.
       - name: Verify the APK signer
         run: |
@@ -349,3 +361,10 @@ jobs:
           gh release create "v$v" "$apk" "$apk.sha256" "$arm" "$arm.sha256" \
             --target "$GITHUB_SHA" $kind \
             --title "PiedeMove ${v//-/ }" --notes-file "$notes"
+      # Not attached to the public release (Play gets it by upload), kept as a
+      # workflow artifact for the Play Console upload.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: play-aab
+          path: build/out/play.aab
+          if-no-files-found: error

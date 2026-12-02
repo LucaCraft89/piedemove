@@ -131,7 +131,7 @@ class SettingsPage extends ConsumerWidget {
           ),
           if (settings.advanced) const _FeedSources(),
           const _Header('Informazioni'),
-          const _VersionRow(),
+          if (updaterEnabled) const _VersionRow(),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.info_outline),

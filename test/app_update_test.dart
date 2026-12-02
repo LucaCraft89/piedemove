@@ -123,4 +123,17 @@ void main() {
   test('stable 0.9.0 is newer than every 0.9.0 beta', () {
     expect(compareVersions('0.9.0', '0.9.0-beta.8'), greaterThan(0));
   });
+
+  test('disabled updater never touches the network', () async {
+    var calls = 0;
+    final c = MockClient((_) async {
+      calls++;
+      return http.Response('[]', 200);
+    });
+    expect(
+        await checkForUpdate(
+            client: c, current: '0.9.0-beta.7', force: true, enabled: false),
+        isNull);
+    expect(calls, 0);
+  });
 }
