@@ -27,9 +27,13 @@ internal class LocationStreamer(private val ctx: Context) : EventChannel.StreamH
             sink?.success(Locations.toMap(location))
         }
 
-        override fun onProviderEnabled(provider: String) = reselect()
+        override fun onProviderEnabled(provider: String) {
+            reselect()
+        }
 
-        override fun onProviderDisabled(provider: String) = reselect()
+        override fun onProviderDisabled(provider: String) {
+            reselect()
+        }
 
         // Abstract before API 30: without it old devices crash on a status change.
         @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
