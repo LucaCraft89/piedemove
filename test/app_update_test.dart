@@ -46,6 +46,31 @@ void main() {
     expect(r.apkUrl, 'https://x/piedemove-0.9.0-beta.16.apk');
   });
 
+  test('the FOSS APKs are never the update', () {
+    final both = newestRelease([
+      {
+        'tag_name': 'v0.9.0',
+        'html_url': 'https://x/v0.9.0',
+        'assets': [
+          {'browser_download_url': 'https://x/piedemove-0.9.0-foss.apk'},
+          {'browser_download_url': 'https://x/piedemove-0.9.0-foss-arm64.apk'},
+          {'browser_download_url': 'https://x/piedemove-0.9.0.apk'},
+        ],
+      },
+    ])!;
+    expect(both.apkUrl, 'https://x/piedemove-0.9.0.apk');
+    expect(
+        newestRelease([
+          {
+            'tag_name': 'v0.9.1',
+            'assets': [
+              {'browser_download_url': 'https://x/piedemove-0.9.1-foss.apk'},
+            ],
+          },
+        ]),
+        isNull);
+  });
+
   test('the newest release with an APK; drafts and data tags ignored', () {
     final r = newestRelease([
       _release('lines-latest', apk: false),

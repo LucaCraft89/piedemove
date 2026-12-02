@@ -89,7 +89,9 @@ AppRelease? newestRelease(List<dynamic> releases, {bool stableOnly = false}) {
         .whereType<Map>()
         .map((a) => a['browser_download_url'] as String?)
         .whereType<String>()
-        .where((u) => u.endsWith('.apk'))
+        // The FOSS (IzzyOnDroid) builds share the release but are not what
+        // this updater offers: their users update through their store.
+        .where((u) => u.endsWith('.apk') && !u.contains('-foss'))
         .toList();
     // The universal APK runs on every phone; the per-ABI ones (-arm64,
     // -armv7) are smaller downloads for stores and manual installs.

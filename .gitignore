@@ -48,3 +48,6 @@ app.*.map.json
 graphify-out/
 *.bin
 /scratch/
+
+# tool/build_foss.sh swaps the location plugin through this, then removes it
+pubspec_overrides.yaml

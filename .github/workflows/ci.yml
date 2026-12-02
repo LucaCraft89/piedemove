@@ -324,12 +324,21 @@ jobs:
         run: |
           flutter build appbundle --release --dart-define=PM_UPDATER=false
           cp build/app/outputs/bundle/release/app-release.aab build/out/play.aab
+      # IzzyOnDroid build: Google-free location plugin, no self-update check
+      # (tool/build_foss.sh). Same key and version code as the APKs above.
+      # Built last: it swaps pubspec dependencies and puts them back.
+      - name: Build the FOSS APKs (IzzyOnDroid)
+        run: tool/build_foss.sh
+      # The point of the FOSS build: nothing from Google Play Services,
+      # Firebase or Play Core may be left in it. Prints every hit and fails.
+      - name: Check the FOSS APKs are Google-free
+        run: python3 tool/ci/check_foss_apk.py build/out/universal-foss.apk build/out/arm64-foss.apk
       # Signed with the release key when there is one: prove it on the APKs.
       - name: Verify the APK signer
         run: |
           signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
           want=$(tr -d ':[:space:]' < android/release-cert-sha256.txt | tr 'A-F' 'a-f')
-          for apk in build/out/universal.apk build/out/arm64.apk; do
+          for apk in build/out/universal.apk build/out/arm64.apk build/out/universal-foss.apk build/out/arm64-foss.apk; do
             got=$("$signer" verify --print-certs "$apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
             echo "$apk signer SHA-256: $got"
             if [ -n "$PM_KEYSTORE_PATH" ] && [ "$got" != "$want" ]; then
@@ -348,6 +357,14 @@ jobs:
           cp build/out/arm64.apk "$arm"
           sha256sum "$apk" > "$apk.sha256"
           sha256sum "$arm" > "$arm.sha256"
+          # FOSS builds for IzzyOnDroid. The "-foss" in the name keeps them
+          # out of the in-app updater (newestRelease skips it).
+          foss="piedemove-$v-foss.apk"
+          fossarm="piedemove-$v-foss-arm64.apk"
+          cp build/out/universal-foss.apk "$foss"
+          cp build/out/arm64-foss.apk "$fossarm"
+          sha256sum "$foss" > "$foss.sha256"
+          sha256sum "$fossarm" > "$fossarm.sha256"
           if gh release view "v$v" >/dev/null 2>&1; then
             echo "::error::release v$v already exists: bump the version in pubspec.yaml"
             exit 1
@@ -359,6 +376,7 @@ jobs:
             *) kind=--latest ;;
           esac
           gh release create "v$v" "$apk" "$apk.sha256" "$arm" "$arm.sha256" \
+            "$foss" "$foss.sha256" "$fossarm" "$fossarm.sha256" \
             --target "$GITHUB_SHA" $kind \
             --title "PiedeMove ${v//-/ }" --notes-file "$notes"
       # Not attached to the public release (Play gets it by upload), kept as a
