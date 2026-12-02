@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The app declares the location permissions itself. These are what the
+         location foreground service needs; Android merges duplicates. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <application>
+        <service
+            android:name="com.piedemove.geolocator_foss.LocationForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="location"/>
+    </application>
+</manifest>

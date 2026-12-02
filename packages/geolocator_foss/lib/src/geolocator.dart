@@ -94,8 +94,8 @@ class Geolocator {
     }
   }
 
-  /// `denied` for anything unknown, like geolocator's `unableToDetermine` path
-  /// would be too eager: the app treats both as "ask again".
+  /// Native permission names to the enum; anything unknown is
+  /// `unableToDetermine`.
   @visibleForTesting
   static LocationPermission permissionFromName(String? name) {
     switch (name) {
