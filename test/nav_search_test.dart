@@ -56,6 +56,19 @@ void main() {
     expect(calls, 2, reason: 'across town: asked again');
   });
 
+  test('photon is sent a rounded position, never the exact fix', () async {
+    Uri? sent;
+    final client = PhotonClient(
+      client: MockClient((req) async {
+        sent = req.url;
+        return http.Response(jsonEncode({'features': []}), 200);
+      }),
+    );
+    await client.search('piazza castello', lat: 45.070312, lon: 7.686864);
+    expect(sent!.queryParameters['lat'], '45.07');
+    expect(sent!.queryParameters['lon'], '7.69');
+  });
+
   group('async loads keep what the user added meanwhile', () {
     const saved = Place(name: 'Casa', address: '', lat: 45.0, lon: 7.6);
     const early = Place(name: 'Lavoro', address: '', lat: 45.1, lon: 7.7);

@@ -120,7 +120,11 @@ class PhotonClient {
       'lang': 'default',
       'bbox': '${piemonteBbox.west},${piemonteBbox.south},'
           '${piemonteBbox.east},${piemonteBbox.north}',
-      if (lat != null && lon != null) ...{'lat': '$lat', 'lon': '$lon'},
+      // Rounded (~1 km): the server only needs a bias, not where the phone is.
+      if (lat != null && lon != null) ...{
+        'lat': lat.toStringAsFixed(2),
+        'lon': lon.toStringAsFixed(2),
+      },
     });
     // Photon answers 403 without an identifying User-Agent (fair use).
     final res = await _http
