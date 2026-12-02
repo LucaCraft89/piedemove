@@ -12,7 +12,7 @@ done.
       are set, so the release workflow isn't `[debug-signed]`. A debug-signed AAB is rejected.
 - [ ] `flutter analyze`, `flutter test` green; the release workflow built `play-aab`.
 - [ ] Privacy policy published at a public URL (`docs/store/privacy-policy.md`, with
-      `<CONTACT_EMAIL>` filled in).
+      luca@dallh2o.com filled in).
 - [ ] Courtesy note to GTT sent (below).
 
 ## 1. Developer account
@@ -109,7 +109,7 @@ surprises. Fill in the contact; GTT's open-data page lists one at https://www.gt
 > con l'attribuzione richiesta ("Data source: GTT S.p.A. – Gruppo Torinese Trasporti").
 > Vorrei pubblicarla anche su Google Play e IzzyOnDroid, sempre gratuita, senza pubblicità né
 > acquisti. Se avete obiezioni o richieste (attribuzione, frequenza delle richieste ai server), vi
-> prego di scrivermi a `<CONTACT_EMAIL>`.
+> prego di scrivermi a luca@dallh2o.com.
 > Grazie, `<NOME>`
 
 **English**
@@ -117,14 +117,14 @@ surprises. Fill in the contact; GTT's open-data page lists one at https://www.gt
 > Subject: Free open-source app using GTT data (PiedeMove)
 >
 > Hello,
-> I'm `<NAME>`, the developer of PiedeMove, a free open-source Android app
+> I'm Luca Dall'Acqua, the developer of PiedeMove, a free open-source Android app
 > (https://github.com/LucaCraft89/piedemove) that helps students with the PieMove card plan trips
 > in Turin with less walking. It uses the GTFS and GTFS-Realtime data GTT publishes under the GTT
 > GTFS Open Data License, for non-commercial use only and with the required attribution
 > ("Data source: GTT S.p.A. – Gruppo Torinese Trasporti"). I'd like to also publish it on Google
 > Play and IzzyOnDroid, still free, with no ads and no purchases. If you have any objection or
-> request (attribution, request rate to your servers), please write to `<CONTACT_EMAIL>`.
-> Thanks, `<NAME>`
+> request (attribution, request rate to your servers), please write to luca@dallh2o.com.
+> Thanks, Luca Dall'Acqua
 
 ## 9. After release
 

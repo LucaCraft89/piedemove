@@ -11,6 +11,9 @@ analyzer:
   exclude:
     - build/**
     - android/**
+    # The shim package is analysed and tested on its own (its tests need the
+    # shim's own `geolocator`, not the real plugin the app resolves).
+    - packages/**
 include: package:flutter_lints/flutter.yaml
 
 linter:

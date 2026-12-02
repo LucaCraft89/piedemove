@@ -4,7 +4,7 @@ Draft answers written from the source on 2026-12-02. **Re-check each answer in t
 the wording Play shows on the day**: Google rewords these forms often. Nothing here has been
 submitted.
 
-Owner placeholders: `<PRIVACY_POLICY_URL>`, `<CONTACT_EMAIL>`.
+Owner placeholders: `https://github.com/LucaCraft89/piedemove/blob/main/docs/store/privacy-policy.md`, luca@dallh2o.com.
 
 ## 0. Principle
 

@@ -85,7 +85,7 @@ geocoder to rank nearby search results; see `docs/store/privacy-policy.md`). The
 runs only during a live trip started by the user, with an ongoing notification.
 
 **Maintenance:** one maintainer, actively developed, issues at
-https://github.com/LucaCraft89/piedemove/issues. Contact: `<CONTACT_EMAIL>`.
+https://github.com/LucaCraft89/piedemove/issues. Contact: luca@dallh2o.com.
 
 **Reproducible build?** Not claimed. CI (GitHub Actions) builds the release; a pinned Flutter
 version is used. I have not verified byte-for-byte reproducibility.

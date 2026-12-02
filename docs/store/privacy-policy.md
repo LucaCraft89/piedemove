@@ -1,19 +1,7 @@
 # PiedeMove – Privacy policy / Informativa sulla privacy
 
 Last updated / Ultimo aggiornamento: 2026-12-02
-Contact / Contatto: `<CONTACT_EMAIL>`
-
-> **Owner notes (delete before publishing).**
-> - Fill `<CONTACT_EMAIL>` and, if you want, a developer name.
-> - Host it at a stable public URL and paste that URL in Play Console (App content → Privacy policy).
->   Easiest: GitHub Pages for this repo (Settings → Pages → `main` / `/docs`, then the URL is
->   `https://lucacraft89.github.io/piedemove/store/privacy-policy` or `.html` – open it and copy what actually loads), or the raw file
->   `https://github.com/LucaCraft89/piedemove/blob/main/docs/store/privacy-policy.md`.
->   Play wants a URL that is a normal web page, not a PDF download; the GitHub "blob" page works,
->   Pages is cleaner. Keep the URL stable: Play checks it again at each review.
-> - Every statement below was written from the source code on 2026-12-02. If a release changes what
->   leaves the phone, update this file in the same commit.
-> - Retention of the third-party services is **their** policy, not verified here; the text says so.
+Contact / Contatto: luca@dallh2o.com
 
 ---
 
@@ -78,7 +66,7 @@ The app is not directed at children and collects no personal data.
 ### Your rights
 
 The developer holds no personal data about you. For GDPR requests about the third-party services
-above, contact those services. Questions about this policy: `<CONTACT_EMAIL>`.
+above, contact those services. Questions about this policy: luca@dallh2o.com.
 
 ### Changes
 
@@ -150,7 +138,7 @@ L'app non è rivolta ai minori e non raccoglie dati personali.
 ### I tuoi diritti
 
 Lo sviluppatore non detiene dati personali che ti riguardano. Per richieste GDPR relative ai servizi
-di terzi sopra elencati, rivolgiti a quei servizi. Domande su questa informativa: `<CONTACT_EMAIL>`.
+di terzi sopra elencati, rivolgiti a quei servizi. Domande su questa informativa: luca@dallh2o.com.
 
 ### Modifiche
 
